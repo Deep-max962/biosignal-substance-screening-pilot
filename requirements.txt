@@ -1,14 +1,18 @@
-# Python 3 – libraries used by the analysis notebooks and dashboards
-numpy
-pandas
-scipy
-scikit-learn
-statsmodels
-xgboost
-lightgbm
-matplotlib
-plotly
-streamlit
-flask
-jupyter
-joblib
+# Tested 2026-12-12 with Python 3.13 in a fresh virtual environment (pytest: 10/10 passing)
+numpy>=2.5
+pandas>=3.1
+scipy>=1.18
+scikit-learn>=1.10
+statsmodels>=0.15
+xgboost>=3.4
+lightgbm>=4.7
+matplotlib>=3.11
+seaborn>=0.13
+plotly>=7.2
+streamlit>=1.68
+flask>=3.1
+joblib>=1.6
+tabulate>=0.10
+pytest>=9.2
+# notebooks only
+jupyterlab

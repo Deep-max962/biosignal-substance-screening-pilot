@@ -1,16 +1,18 @@
 # Never publish raw or personal biosignal data
-lakehouse/bronze/
 lakehouse/silver/
-lakehouse/gold/
+lakehouse/gaze/
+lakehouse/qc/
 raw*/
 *.wav
 *.mp4
 *.zip
-*.csv
-!results/*.csv
+# generated at runtime by the dashboard
+dashboard/node_charts/generated/
+dashboard/node_charts/node_modules/
 # Python / Jupyter
 __pycache__/
 .ipynb_checkpoints/
+.pytest_cache/
 .venv/
 .env
 kaggle.json
