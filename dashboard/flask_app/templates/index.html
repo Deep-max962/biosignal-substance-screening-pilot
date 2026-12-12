@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tea &amp; Visual Perception Studio — Flask View</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 1.5rem;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .hero {
+      background: linear-gradient(120deg, #0f172a 0%, #115e59 100%);
+      color: #f8fafc;
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #f8fafc;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Tea vs. Mint Control — Multimodal Perception &amp; Physiology Studio</h1>
+    <p>
+      Participants: {{ meta.n_participants or 0 }} · Sessions: {{ meta.n_sessions or 0 }} · Pairs: {{ meta.n_pairs or 0 }}
+    </p>
+  </div>
+
+  <form method="get" class="card" style="margin-bottom: 1.25rem;">
+    <label for="participant"><strong>Participant:</strong></label>
+    <select name="participant" id="participant">
+      {% for p in participants %}
+      <option value="{{ p }}" {% if p == selected_participant %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+    &nbsp;&nbsp;
+    <label>
+      <input type="checkbox" name="exclude_flagged" value="true" {% if exclude_flagged %}checked{% endif %} />
+      Exclude flagged pairs
+    </label>
+    &nbsp;&nbsp;
+    <button type="submit">Apply</button>
+  </form>
+
+  <div class="card" style="margin-bottom: 1.25rem;">
+    <h2>6-Model LOPO Classification Benchmark (Before vs. After)</h2>
+    <div class="grid-2">
+      <div>
+        <img src="/node_charts/generated/{{ charts.lopo_6models }}" alt="6-Model LOPO Chart" />
+      </div>
+      <div>
+        {% if lopo_6models_rows %}
+        <table>
+          <thead>
+            <tr>
+              {% for col in lopo_6models_rows[0].keys() %}
+              <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in lopo_6models_rows %}
+            <tr>
+              {% for val in row.values() %}
+              <td>{{ val }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p>No saved <code>nb4_ml_6models_lopo.csv</code> rows found.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Tea vs. Mint Control</h3>
+      <img src="/node_charts/generated/{{ charts.tea_vs_mint }}" alt="Tea vs Mint" />
+    </div>
+    <div class="card">
+      <h3>LOPO Benchmark</h3>
+      <img src="/node_charts/generated/{{ charts.lopo }}" alt="LOPO Benchmark" />
+    </div>
+    <div class="card">
+      <h3>EEG ({{ selected_participant }})</h3>
+      <img src="/node_charts/generated/{{ charts.eeg }}" alt="EEG Chart" />
+    </div>
+    <div class="card">
+      <h3>ECG ({{ selected_participant }})</h3>
+      <img src="/node_charts/generated/{{ charts.ecg }}" alt="ECG Chart" />
+    </div>
+    <div class="card">
+      <h3>Pupil by Drink</h3>
+      <img src="/node_charts/generated/{{ charts.pupil }}" alt="Pupil by Drink" />
+    </div>
+    <div class="card">
+      <h3>Sequential Position</h3>
+      <img src="/node_charts/generated/{{ charts.seq_pupil }}" alt="Sequential Position" />
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Individual Report ({{ selected_participant }})</h3>
+    <pre>{{ report_markdown }}</pre>
+  </div>
+</body>
+</html>
