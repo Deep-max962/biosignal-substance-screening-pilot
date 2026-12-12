@@ -1,0 +1,14 @@
+# Python 3 – libraries used by the analysis notebooks and dashboards
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+xgboost
+lightgbm
+matplotlib
+plotly
+streamlit
+flask
+jupyter
+joblib
