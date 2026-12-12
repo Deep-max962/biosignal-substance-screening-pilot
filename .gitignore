@@ -1,0 +1,16 @@
+# Never publish raw or personal biosignal data
+lakehouse/bronze/
+lakehouse/silver/
+lakehouse/gold/
+raw*/
+*.wav
+*.mp4
+*.zip
+*.csv
+!results/*.csv
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+kaggle.json
