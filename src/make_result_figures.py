@@ -35,7 +35,7 @@ def paired_effects() -> Path:
     ax.set_xlim(-0.9, 1.2)
     fig.tight_layout()
     path = OUT / "paired_effects_any_drink.png"
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=110)
     plt.close(fig)
     return path
 
@@ -58,7 +58,7 @@ def heart_rate_by_drink() -> Path:
     ax.set_title("Heart rate rose after tea and after the mint-water control alike")
     fig.tight_layout()
     path = OUT / "heart_rate_change_by_drink.png"
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=110)
     plt.close(fig)
     return path
 
